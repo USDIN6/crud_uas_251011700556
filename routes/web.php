@@ -14,12 +14,13 @@ Route::get('/products/{id}', [PublicController::class, 'show'])->name('public.sh
 Route::get('/detail/{id}', [PublicController::class, 'show'])->name('public.detail');
 Route::get('/track', [OrderController::class, 'track'])->name('orders.track');
 Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
-Route::get('/media/{path}', function (string $path) {
+Route::get('/media', function (\Illuminate\Http\Request $request) {
+    $path = ltrim((string) $request->query('path', ''), '/');
     $disk = Storage::disk('public');
-    abort_unless($disk->exists($path), 404);
+    abort_if($path === '' || ! $disk->exists($path), 404);
 
     return $disk->response($path);
-})->where('path', '.*')->name('media.show');
+})->name('media.show');
 
 // Autentikasi Portal Admin (hanya diakses via /admin redirect atau /login langsung)
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login')->middleware('guest');

@@ -50,7 +50,7 @@ class AlatMusik extends Model
     }
 
     /**
-     * URL gambar produk (mendukung storage:link lokal, media route, maupun fallback katalog).
+     * URL gambar produk (mendukung storage:link lokal, aset statis katalog, maupun route media).
      */
     public function getGambarUrlAttribute(): string
     {
@@ -59,13 +59,13 @@ class AlatMusik extends Model
                 return asset('storage/' . $this->gambar);
             }
 
-            if (Storage::disk('public')->exists($this->gambar)) {
-                return url('/media/' . ltrim($this->gambar, '/'));
-            }
-
             $catalogFallback = 'images/catalog/' . basename($this->gambar);
             if (file_exists(public_path($catalogFallback))) {
                 return asset($catalogFallback);
+            }
+
+            if (Storage::disk('public')->exists($this->gambar)) {
+                return url('/media?path=' . urlencode($this->gambar));
             }
         }
 
