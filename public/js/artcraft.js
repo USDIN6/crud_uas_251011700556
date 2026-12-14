@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
         window.addEventListener('scroll', syncNavbar, { passive: true });
     }
 
-    const blurTarget = document.getElementById('scroll-blur-target');
+    const blurTarget = document.getElementById('scroll-blur-edge');
     if (blurTarget && !reducedMotion) {
         let lastY = window.scrollY;
         let lastTime = performance.now();
@@ -31,14 +31,14 @@ document.addEventListener('DOMContentLoaded', () => {
             lastY = currentY;
             lastTime = now;
 
-            // Only blur when user scrolls fast (> 0.9 px/ms), capped at 4.5px
-            const blurPx = velocity > 0.9 ? Math.min(4.5, (velocity - 0.9) * 2.2) : 0;
+            // Only blur bottom 1/3 viewport edge when user scrolls fast (> 0.9 px/ms), capped at 6px
+            const blurPx = velocity > 0.9 ? Math.min(6, (velocity - 0.9) * 2.8) : 0;
             blurTarget.style.setProperty('--scroll-blur', `${blurPx.toFixed(2)}px`);
 
             clearTimeout(clearTimer);
             clearTimer = setTimeout(() => {
                 blurTarget.style.setProperty('--scroll-blur', '0px');
-            }, 110);
+            }, 120);
         };
 
         window.addEventListener('scroll', () => {

@@ -69,9 +69,11 @@
         </div>
     </div>
 
-    <main id="scroll-blur-target" class="flex-grow-1 scroll-motion-surface">
+    <main class="flex-grow-1">
         @yield('content')
     </main>
+
+    <div id="scroll-blur-edge" class="scroll-blur-edge" aria-hidden="true"></div>
 
     {{-- Slide-over Audio Bag & Checkout Drawer --}}
     <x-ui.drawer id="audioBagDrawer" title="Audio Bag" number="AURALIS /" eyebrow="DIRECT ORDER">
